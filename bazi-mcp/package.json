@@ -25,6 +25,8 @@
     ".": "./dist/index.js"
   },
   "scripts": {
+    "pretest": "npm run tsc",
+    "test": "node --test src/lib/*.test.mjs",
     "tsc": "rm -rf dist && tsc",
     "prepublishOnly": "npm run tsc && chmod +x dist/stdio.js",
     "smithery-dev": "npx @smithery/cli dev",

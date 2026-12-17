@@ -1,4 +1,5 @@
 import { calculateRelation, getShen } from 'cantian-tymext';
+import { buildTenGodRelations } from './tenGodRelations.js';
 import {
   ChildLimit,
   DefaultEightCharProvider,
@@ -116,6 +117,7 @@ export const buildBazi = (options: { lunarHour: LunarHour; eightCharProviderSect
     八字: eightChar.toString(),
     生肖: eightChar.getYear().getEarthBranch().getZodiac().toString(),
     日主: me.toString(),
+    十神关系: buildTenGodRelations({ eightChar, gender }),
     年柱: buildSixtyCycleObject(eightChar.getYear(), me),
     月柱: buildSixtyCycleObject(eightChar.getMonth(), me),
     日柱: buildSixtyCycleObject(eightChar.getDay()),
